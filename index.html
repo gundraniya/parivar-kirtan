@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>ગુંદરાણીયા પરિવાર કીર્તન — નિમંત્રણ પત્રિકા</title>
 <meta property="og:title" content="॥ શ્રી જય ગોપાલ ॥ ગુંદરાણીયા પરિવાર કીર્તન" />
-<meta property="og:description" content="તા. 2/01/2027, શનિવાર | મહિલા મંડળ કીર્તન: બપોરે 2:30 | પ્રસાદ: સાંજે 6:00 | સમાજ કીર્તન: સાંજે 7:30 | સુરત" />
+<meta property="og:description" content="તા. 2/01/2027, શનિવાર | મહિલા મંડળ કીર્તન: બપોરે 2:30 | ભેળુભાત પ્રસાદ: સાંજે 6:00 | સમાજ કીર્તન: સાંજે 7:30 | સુરત" />
 <meta property="og:image" content="https://gundraniya.github.io/parivar-kirtan/thumb.jpg" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:url" content="https://gundraniya.github.io/parivar-kirtan/" />
@@ -725,7 +725,11 @@
 
         <div class="schedule-grid">
           <div class="sch-item">
-            <div class="sch-label">🍽️ ભેળું ભાત પ્રસાદ પ્રાપ્તિ</div>
+            <div class="sch-label">🙏 મહિલા મંડળ કીર્તન</div>
+            <div class="sch-time">બપોરે 2:30 કલાકે</div>
+          </div>
+          <div class="sch-item">
+            <div class="sch-label">🍽️ ભેળુભાત પ્રસાદ પ્રાપ્તિ</div>
             <div class="sch-time">સાંજે 6:00 કલાકે</div>
           </div>
           <div class="sch-item">
@@ -949,7 +953,7 @@
       if (bgDhun && isMusicPlaying) bgDhun.volume = 0.6;
       return;
     }
-    const text = `જય ગોપાલ. ${guestName}, ગુંદરાણીયા પરિવાર સમાજ કીર્તનમાં આપનું સ્નેહભર્યું આમંત્રણ છે. માગશર વદ 10, શનિવાર, તારીખ 2 જાન્યુઆરી 2027. ભેળું ભાત પ્રસાદ પ્રાપ્તિ સાંજે 6 કલાકે અને સમાજ કીર્તન સાંજે 7:30 કલાકે. સ્થળ: એ-૭૦૪, બ્લુ બેલ્સ એપાર્ટમેન્ટ, વૈષ્ણોદેવી કેનાલ રોડ, વૈષ્ણોદેવી ટાઉનશીપની સામે, સુરત. નિમંત્રક: છગનભાઈ ઝવેરભાઈ ગુંદરાણીયા, અમીતભાઈ અને ચિરાગ.`;
+    const text = `જય ગોપાલ. ${guestName}, ગુંદરાણીયા પરિવાર સમાજ કીર્તનમાં આપનું સ્નેહભર્યું આમંત્રણ છે. માગશર વદ 10, શનિવાર, તારીખ 2 જાન્યુઆરી 2027. મહિલા મંડળ કીર્તન બપોરે 2:30 કલાકે, ભેળુભાત પ્રસાદ પ્રાપ્તિ સાંજે 6 કલાકે અને સમાજ કીર્તન સાંજે 7:30 કલાકે. સ્થળ: એ-૭૦૪, બ્લુ બેલ્સ એપાર્ટમેન્ટ, વૈષ્ણોદેવી કેનાલ રોડ, વૈષ્ણોદેવી ટાઉનશીપની સામે, સુરત. નિમંત્રક: છગનભાઈ ઝવેરભાઈ ગુંદરાણીયા, અમીતભાઈ અને ચિરાગ.`;
     const utter = new SpeechSynthesisUtterance(text);
     const voices = window.speechSynthesis.getVoices();
     const match = voices.find(v => v.lang.startsWith('gu')) || voices.find(v => v.lang.startsWith('hi')) || voices.find(v => v.lang.startsWith('en-IN'));
