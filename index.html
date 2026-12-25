@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>ગુંદરાણીયા પરિવાર કીર્તન — નિમંત્રણ પત્રિકા</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Gujarati:wght@400;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg-deep: #2a0a02;
+    --bg-mid: #4e1503;
+    --saffron: #ff7a00;
+    --marigold: #ffa800;
+    --gold: #ffd466;
+    --gold-light: #fff0b8;
+    --cream: #fff6e5;
+    --maroon-card: rgba(58, 15, 4, 0.88);
+    --border-gold: rgba(255, 208, 96, 0.55);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100%;
+    font-family: 'Noto Sans Gujarati', 'Noto Serif Gujarati', system-ui, sans-serif;
+    background: radial-gradient(circle at 50% 15%, #7c2404 0%, #3d0f02 45%, #1c0601 100%);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* 6D Canvas Background */
+  #fxCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Sound Floating Button */
+  .sound-btn {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 100;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    background: rgba(58, 15, 4, 0.85);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(255, 140, 0, 0.35);
+    backdrop-filter: blur(8px);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .sound-btn:active { transform: scale(0.92); }
+  .sound-btn.playing {
+    animation: pulseGlow 2s infinite;
+  }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 180, 0, 0.55); }
+    50% { box-shadow: 0 0 0 12px rgba(255, 180, 0, 0); }
+  }
+
+  /* COVER SCREEN - Zero Overlap Vertical Flex */
+  #coverScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px;
+    overflow-y: auto;
+    background: radial-gradient(circle at 50% 25%, #8f2a04 0%, #441202 52%, #1d0601 100%);
+    transition: opacity 0.7s ease, transform 0.7s ease, visibility 0.7s;
+    cursor: pointer;
+    text-align: center;
+  }
+  #coverScreen.hidden {
+    opacity: 0;
+    transform: scale(1.06);
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .cover-top-title {
+    font-family: 'Noto Serif Gujarati', serif;
+    font-size: 1.05rem;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 6px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+  }
+  .cover-event-name {
+    font-family: 'Noto Serif Gujarati', serif;
+    font-size: 1.85rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff5cc 0%, #ffc947 50%, #ff8800 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 18px;
+    filter: drop-shadow(0 3px 12px rgba(255, 136, 0, 0.4));
+  }
+
+  .cover-img-wrap {
+    width: 100%;
+    max-width: 340px;
+    border-radius: 18px;
+    border: 2px solid var(--gold);
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 24px rgba(255, 168, 0, 0.25);
+    margin-bottom: 18px;
+    background: #1c0601;
+  }
+  .cover-img-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  .envelope-box {
+    width: 100%;
+    max-width: 340px;
+    min-height: 195px;
+    border-radius: 22px;
+    border: 2px solid var(--gold);
+    background: linear-gradient(160deg, rgba(122, 34, 4, 0.92), rgba(52, 12, 2, 0.96));
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 32px rgba(255, 180, 0, 0.16);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 16px;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  .envelope-box::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 16px;
+    border: 1px dashed rgba(255, 212, 102, 0.45);
+    pointer-events: none;
+  }
+
+  .seal-btn {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    border: 3px solid #fff3c4;
+    background: radial-gradient(circle at 35% 30%, #ffe891 0%, #ffb700 55%, #d96b00 100%);
+    color: #3b0e00;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Noto Serif Gujarati', serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    line-height: 1.2;
+    box-shadow: 0 8px 26px rgba(255, 150, 0, 0.6), inset 0 2px 6px rgba(255,255,255,0.65);
+    animation: sealFloat 3s ease-in-out infinite;
+    z-index: 2;
+  }
+  @keyframes sealFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-5px) scale(1.03); }
+  }
+
+  .cover-invite-label {
+    font-size: 0.92rem;
+    color: var(--gold-light);
+    opacity: 0.92;
+  }
+  .cover-guest-name {
+    font-family: 'Noto Serif Gujarati', serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  .cover-guest-type {
+    display: inline-block;
+    padding: 4px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--gold);
+    background: rgba(255, 168, 0, 0.16);
+    color: var(--gold-light);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .open-cta {
+    margin-top: 22px;
+    padding: 14px 30px;
+    border-radius: 999px;
+    border: 2px solid #fff2bf;
+    background: linear-gradient(135deg, #ff9900 0%, #ff5500 100%);
+    color: #fff;
+    font-family: 'Noto Sans Gujarati', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    box-shadow: 0 10px 28px rgba(255, 102, 0, 0.5);
+    cursor: pointer;
+    animation: bounceCta 2.2s infinite;
+  }
+  @keyframes bounceCta {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  /* MAIN CARD WRAPPER */
+  #mainWrap {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 26px 14px 80px;
+    perspective: 1200px;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  #mainWrap.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .card-6d {
+    position: relative;
+    border-radius: 26px;
+    border: 2px solid var(--gold);
+    background: var(--maroon-card);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(255, 140, 0, 0.2);
+    padding: 28px 18px 28px;
+    text-align: center;
+    transform-style: preserve-3d;
+    transition: transform 0.12s ease-out;
+    overflow: hidden;
+  }
+  .card-6d::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 212, 102, 0.35);
+    pointer-events: none;
+  }
+  .glare {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 232, 160, 0.16), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  /* Top Devotional Icon Badge */
+  .top-icon-badge {
+    width: 104px;
+    height: 82px;
+    margin: 0 auto 12px;
+    border-radius: 14px;
+    border: 2px solid var(--gold);
+    padding: 3px;
+    background: rgba(42, 10, 2, 0.9);
+    box-shadow: 0 0 18px rgba(255, 168, 0, 0.45), inset 0 0 6px rgba(255, 212, 102, 0.35);
+    overflow: hidden;
+  }
+  .top-icon-badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 9px;
+    display: block;
+  }
+
+  .om-badge {
+    font-size: 1.05rem;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .main-title {
+    font-family: 'Noto Serif Gujarati', serif;
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff6cf 0%, #ffc845 52%, #ff7b00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+  .divider {
+    height: 2px;
+    width: 72%;
+    margin: 16px auto;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .guest-card {
+    background: rgba(255, 168, 0, 0.12);
+    border: 1px solid var(--border-gold);
+    border-radius: 16px;
+    padding: 14px 12px;
+    margin: 10px 0 18px;
+  }
+  .guest-card small {
+    display: block;
+    color: var(--gold-light);
+    font-size: 0.88rem;
+    margin-bottom: 4px;
+  }
+  .guest-card .g-name {
+    font-family: 'Noto Serif Gujarati', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  .guest-card .g-type {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 3px 14px;
+    border-radius: 999px;
+    background: rgba(255, 136, 0, 0.25);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .info-section {
+    background: rgba(30, 8, 2, 0.55);
+    border: 1px solid rgba(255, 208, 96, 0.35);
+    border-radius: 18px;
+    padding: 16px 14px;
+    margin-bottom: 16px;
+  }
+  .section-heading {
+    font-family: 'Noto Serif Gujarati', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .tithi-line {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff4d1;
+    margin-bottom: 4px;
+  }
+  .date-line {
+    font-size: 1.05rem;
+    color: var(--gold-light);
+    margin-bottom: 12px;
+  }
+
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .sch-item {
+    background: linear-gradient(135deg, rgba(255, 122, 0, 0.22), rgba(140, 35, 0, 0.28));
+    border: 1px solid rgba(255, 208, 96, 0.45);
+    border-radius: 14px;
+    padding: 12px;
+  }
+  .sch-item .sch-label {
+    font-size: 0.95rem;
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+  .sch-item .sch-time {
+    font-family: 'Noto Serif Gujarati', serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #fff;
+    margin-top: 2px;
+  }
+
+  .address-text {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #fff5de;
+    margin-bottom: 12px;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  .action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-family: 'Noto Sans Gujarati', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.15s ease;
+  }
+  .action-btn:active { transform: scale(0.95); }
+  .btn-primary {
+    background: linear-gradient(135deg, #ff9900, #ff4d00);
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(255, 98, 0, 0.45);
+  }
+  .btn-secondary {
+    background: rgba(255, 208, 96, 0.16);
+    color: var(--gold-light);
+    border: 1.5px solid var(--gold);
+  }
+
+  .map-link-box {
+    display: block;
+    margin-top: 10px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 208, 96, 0.35);
+    background: rgba(255, 168, 0, 0.08);
+    font-size: 0.78rem;
+    color: #ffd98a;
+    word-break: break-all;
+    text-decoration: underline;
+  }
+
+  /* Hosts / Nimantrak — Exact v10 Horizontal Row Card Design */
+  .host-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .host-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 208, 96, 0.32);
+    background: rgba(65, 22, 6, 0.65);
+    text-decoration: none;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .host-row:active {
+    transform: scale(0.97);
+    background: rgba(110, 38, 10, 0.8);
+  }
+  .host-info {
+    text-align: left;
+  }
+  .host-name {
+    font-family: 'Noto Serif Gujarati', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.35;
+  }
+  .host-num {
+    font-size: 0.92rem;
+    color: #ffd98a;
+    margin-top: 2px;
+    font-weight: 600;
+  }
+  .call-circle {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffe066 0%, #ffb700 60%, #e07b00 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(255, 168, 0, 0.45);
+  }
+  .call-circle svg {
+    width: 20px;
+    height: 20px;
+    fill: #2e0a00;
+  }
+  .host-helper {
+    margin-top: 12px;
+    font-size: 0.82rem;
+    color: var(--gold-light);
+    opacity: 0.9;
+  }
+
+  /* Bottom Type Row & Full-Width RSVP Button */
+  .type-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 4px 12px;
+    font-size: 0.94rem;
+    color: var(--gold-light);
+  }
+  .type-pill {
+    padding: 4px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 208, 96, 0.5);
+    background: rgba(255, 168, 0, 0.14);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+  .rsvp-full-btn {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 999px;
+    border: 1.5px solid #fff0b8;
+    background: linear-gradient(135deg, #ff9900 0%, #ffd466 100%);
+    color: #2b0900;
+    font-family: 'Noto Sans Gujarati', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(255, 136, 0, 0.45);
+    transition: transform 0.15s ease;
+  }
+  .rsvp-full-btn:active { transform: scale(0.97); }
+
+  /* Floating Cover View Button */
+  .cover-back-btn {
+    position: fixed;
+    bottom: 18px;
+    right: 16px;
+    z-index: 95;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--gold);
+    background: rgba(48, 13, 3, 0.9);
+    color: var(--gold-light);
+    font-family: 'Noto Sans Gujarati', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+  }
+  .cover-back-btn:active { transform: scale(0.94); }
+
+  .voice-btn {
+    width: 100%;
+    padding: 13px;
+    border-radius: 16px;
+    border: 1.5px solid var(--gold);
+    background: linear-gradient(135deg, rgba(255, 168, 0, 0.22), rgba(255, 90, 0, 0.25));
+    color: #fff5d6;
+    font-family: 'Noto Sans Gujarati', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  .touch-hint {
+    margin-top: 14px;
+    font-size: 0.8rem;
+    color: rgba(255, 228, 168, 0.72);
+  }
+
+  /* Toast */
+  #toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(40, 10, 2, 0.95);
+    border: 1.5px solid var(--gold);
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 200;
+    white-space: nowrap;
+  }
+  #toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* RSVP Modal */
+  #rsvpModal {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  #rsvpModal.open { display: flex; }
+  .modal-box {
+    width: 100%;
+    max-width: 380px;
+    background: #3d1003;
+    border: 2px solid var(--gold);
+    border-radius: 22px;
+    padding: 22px 18px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+  }
+  .modal-box h3 {
+    font-family: 'Noto Serif Gujarati', serif;
+    color: var(--gold);
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+  }
+  .count-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 14px 0 18px;
+  }
+  .count-btn {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--gold);
+    background: rgba(255, 168, 0, 0.14);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .count-btn.active {
+    background: var(--saffron);
+    color: #fff;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Background Dhun: શ્રી ગોપાલ શરણં મમઃ -->
+  <audio id="bgDhun" src="dhun.mp3" loop preload="auto"></audio>
+
+  <!-- 6D Interactive Marigold & Diya Canvas -->
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Mute / Unmute Toggle -->
+  <button id="soundToggle" class="sound-btn" aria-label="ધુન ચાલુ/બંધ કરો">🔇</button>
+
+  <!-- COVER SCREEN -->
+  <div id="coverScreen" role="button" tabindex="0">
+    <div class="cover-top-title">॥ શ્રી જય ગોપાલ ॥</div>
+    <div class="cover-event-name">ગુંદરાણીયા પરિવાર કીર્તન</div>
+
+    <div class="cover-img-wrap">
+      <img src="cover.png" alt="ગુંદરાણીયા પરિવાર કીર્તન" />
+    </div>
+
+    <div class="envelope-box">
+      <div class="seal-btn">જય<br/>ગોપાલ</div>
+      <div class="cover-invite-label">સ્નેહભર્યું આમંત્રણ</div>
+      <div class="cover-guest-name" id="coverGuestName">પ્રિય પરિવારજન</div>
+      <div class="cover-guest-type" id="coverGuestType">સર્વો</div>
+    </div>
+
+    <button type="button" class="open-cta" id="openCardBtn">👆 કાર્ડ ખોલવા અહીં ટચ કરો</button>
+  </div>
+
+  <!-- MAIN INVITATION PAGE -->
+  <main id="mainWrap">
+    <div class="card-6d" id="card6d">
+      <div class="glare" id="glare"></div>
+
+      <!-- Top Devotional Icon Badge -->
+      <div class="top-icon-badge">
+        <img src="top-icon.jpg" alt="શ્રી જય ગોપાલ" />
+      </div>
+
+      <div class="om-badge">॥ શ્રી જય ગોપાલ ॥</div>
+      <h1 class="main-title">ગુંદરાણીયા પરિવાર<br/>સમાજ કીર્તન</h1>
+
+      <div class="guest-card">
+        <small>સ્નેહભર્યું આમંત્રણ</small>
+        <div class="g-name" id="mainGuestName">પ્રિય પરિવારજન</div>
+        <div class="g-type" id="mainGuestType">સર્વો</div>
+      </div>
+
+      <!-- Date & Schedule -->
+      <section class="info-section">
+        <div class="section-heading">📅 શુભ પ્રસંગ</div>
+        <div class="tithi-line">માગશર વદ 10 • શનિવાર</div>
+        <div class="date-line">તા :- 2/01/2027</div>
+
+        <div class="schedule-grid">
+          <div class="sch-item">
+            <div class="sch-label">🍽️ ભેળું ભાત પ્રસાદ પ્રાપ્તિ</div>
+            <div class="sch-time">સાંજે 6:00 કલાકે</div>
+          </div>
+          <div class="sch-item">
+            <div class="sch-label">🪔 સમાજ કિર્તન</div>
+            <div class="sch-time">સાંજે 7:30 કલાકે</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Venue & Google Maps -->
+      <section class="info-section">
+        <div class="section-heading">📍 શુભ સ્થળ</div>
+        <p class="address-text" id="addressText">
+          એ-૭૦૪, બ્લુ બેલ્સ એપાર્ટમેન્ટ,<br/>
+          વૈષ્ણોદેવી કેનાલ રોડ,<br/>
+          વૈષ્ણોદેવી ટાઉનશીપની સામે,<br/>
+          કેનાલ રોડ, સુરત – ૩૯૫૦૦૫
+        </p>
+        <a class="map-link-box" href="https://maps.app.goo.gl/nerkritutLc3znt6A?g_st=ac" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">
+          https://maps.app.goo.gl/nerkritutLc3znt6A?g_st=ac
+        </a>
+        <div class="btn-row">
+          <a class="action-btn btn-primary" href="https://maps.app.goo.gl/nerkritutLc3znt6A?g_st=ac" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">
+            📍 લોકેશન જુઓ (Google Maps)
+          </a>
+          <button type="button" class="action-btn btn-secondary" id="copyMapBtn">
+            📋 લિંક કોપી કરો
+          </button>
+        </div>
+      </section>
+
+      <!-- Voiceover -->
+      <button type="button" class="voice-btn" id="voiceBtn">🔊 કાર્ડ વાંચીને સાંભળો</button>
+
+      <div class="divider"></div>
+
+      <!-- Hosts / Nimantrak with Exact v10 Horizontal Row Cards -->
+      <section class="info-section">
+        <div class="section-heading">🙏 નિમંત્રક</div>
+        <div class="host-list">
+          <a class="host-row" href="tel:+919904060904" onclick="event.stopPropagation();">
+            <div class="host-info">
+              <div class="host-name">છગનભાઈ ઝવેરભાઈ ગુંદરાણીયા</div>
+              <div class="host-num">( ૯૯૦૪૦૬૦૯૦૪ )</div>
+            </div>
+            <div class="call-circle" aria-label="Call Chhaganbhai">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/></svg>
+            </div>
+          </a>
+
+          <a class="host-row" href="tel:+919724848700" onclick="event.stopPropagation();">
+            <div class="host-info">
+              <div class="host-name">અમીતભાઈ છગનભાઈ ગુંદરાણીયા</div>
+              <div class="host-num">( ૯૭૨૪૮૪૮૭૦૦ )</div>
+            </div>
+            <div class="call-circle" aria-label="Call Amitbhai">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/></svg>
+            </div>
+          </a>
+
+          <a class="host-row" href="tel:+919824388091" onclick="event.stopPropagation();">
+            <div class="host-info">
+              <div class="host-name">ચિરાગ છગનભાઈ ગુંદરાણીયા</div>
+              <div class="host-num">( ૯૮૨૪૩૮૮૦૯૧ )</div>
+            </div>
+            <div class="call-circle" aria-label="Call Chirag">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/></svg>
+            </div>
+          </a>
+        </div>
+        <div class="host-helper">📞 કોલ કરવા માટે નામ અથવા નંબર પર ટચ કરો</div>
+      </section>
+
+      <!-- Bottom Invite Type & Full-Width RSVP Button -->
+      <div class="type-row">
+        <span>આમંત્રણ પ્રકાર:</span>
+        <span class="type-pill" id="bottomGuestType">સર્વો</span>
+      </div>
+      <button type="button" class="rsvp-full-btn" id="rsvpOpenBtn">❤️ અમે જરૂર આવીશું (Confirm RSVP)</button>
+
+      <div class="touch-hint">✨ સ્ક્રીન પર ટચ કરો / આંગળી ફેરવો — કેસરિયા ઉત્સવ 6D</div>
+    </div>
+  </main>
+
+  <!-- Floating Back-to-Cover Button -->
+  <button type="button" class="cover-back-btn" id="showCoverBtn">✉️ કવર જુઓ</button>
+
+  <!-- Smart RSVP Modal -->
+  <div id="rsvpModal">
+    <div class="modal-box">
+      <h3>🙏 આપની હાજરી</h3>
+      <p style="font-size:0.94rem;color:#ffecc2;margin-bottom:8px;">કૃપા કરીને આપની હાજરીની જાણ કરો:</p>
+      <div class="count-row" id="countRow">
+        <button type="button" class="count-btn active" data-val="1">1</button>
+        <button type="button" class="count-btn" data-val="2">2</button>
+        <button type="button" class="count-btn" data-val="3">3</button>
+        <button type="button" class="count-btn" data-val="4">4</button>
+        <button type="button" class="count-btn" data-val="5+">5+</button>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="action-btn btn-primary" id="rsvpConfirmBtn">WhatsApp પર જાણ કરો</button>
+        <button type="button" class="action-btn btn-secondary" id="rsvpCloseBtn">બંધ કરો</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+<script>
+  const MAP_URL = "https://maps.app.goo.gl/nerkritutLc3znt6A?g_st=ac";
+  const bgDhun = document.getElementById('bgDhun');
+  const soundToggle = document.getElementById('soundToggle');
+  const coverScreen = document.getElementById('coverScreen');
+  const openCardBtn = document.getElementById('openCardBtn');
+  const showCoverBtn = document.getElementById('showCoverBtn');
+  const mainWrap = document.getElementById('mainWrap');
+  const card6d = document.getElementById('card6d');
+  const glare = document.getElementById('glare');
+  const toastEl = document.getElementById('toast');
+
+  let cardOpened = false;
+  let isMusicPlaying = false;
+  let isSpeaking = false;
+  let guestName = "પ્રિય પરિવારજન";
+  let guestType = "સર્વો";
+  let selectedCount = "2";
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(window._t);
+    window._t = setTimeout(() => toastEl.classList.remove('show'), 2500);
+  }
+
+  // Personalization via URL params (?to=...&type=...)
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('to')) guestName = params.get('to').trim();
+    if (params.get('type')) guestType = params.get('type').trim();
+    document.getElementById('coverGuestName').textContent = guestName;
+    document.getElementById('coverGuestType').textContent = guestType;
+    document.getElementById('mainGuestName').textContent = guestName;
+    document.getElementById('mainGuestType').textContent = guestType;
+    document.getElementById('bottomGuestType').textContent = guestType;
+  } catch (e) {}
+
+  function startDhun() {
+    if (!bgDhun) return;
+    bgDhun.volume = isSpeaking ? 0.15 : 0.6;
+    bgDhun.play().then(() => {
+      isMusicPlaying = true;
+      soundToggle.textContent = '🔊';
+      soundToggle.classList.add('playing');
+    }).catch(() => {
+      isMusicPlaying = false;
+      soundToggle.textContent = '🔇';
+    });
+  }
+
+  function toggleDhun() {
+    if (!bgDhun) return;
+    if (bgDhun.paused) {
+      startDhun();
+    } else {
+      bgDhun.pause();
+      isMusicPlaying = false;
+      soundToggle.textContent = '🔇';
+      soundToggle.classList.remove('playing');
+    }
+  }
+  soundToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleDhun();
+  });
+
+  function openCard(e) {
+    if (e) e.stopPropagation();
+    cardOpened = true;
+    coverScreen.classList.add('hidden');
+    mainWrap.classList.add('visible');
+    startDhun();
+    burstParticles(window.innerWidth / 2, window.innerHeight / 2, 26);
+  }
+  coverScreen.addEventListener('click', openCard);
+  coverScreen.addEventListener('touchend', openCard, { passive: true });
+  openCardBtn.addEventListener('click', openCard);
+
+  showCoverBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    coverScreen.classList.remove('hidden');
+    coverScreen.scrollTop = 0;
+  });
+
+  // Copy Map Link Fallback
+  document.getElementById('copyMapBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(MAP_URL).then(() => showToast("લોકેશન લિંક કોપી થઈ ગઈ!"));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = MAP_URL;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast("લોકેશન લિંક કોપી થઈ ગઈ!"); } catch (err) {}
+      document.body.removeChild(ta);
+    }
+  });
+
+  // Voiceover (gu-IN -> hi-IN -> en-IN)
+  const voiceBtn = document.getElementById('voiceBtn');
+  voiceBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!('speechSynthesis' in window)) {
+      showToast("આ બ્રાઉઝરમાં વૉઇસ સપોર્ટ નથી.");
+      return;
+    }
+    if (isSpeaking) {
+      window.speechSynthesis.cancel();
+      isSpeaking = false;
+      voiceBtn.textContent = "🔊 કાર્ડ વાંચીને સાંભળો";
+      if (bgDhun && isMusicPlaying) bgDhun.volume = 0.6;
+      return;
+    }
+    const text = `જય ગોપાલ. ${guestName}, ગુંદરાણીયા પરિવાર સમાજ કીર્તનમાં આપનું સ્નેહભર્યું આમંત્રણ છે. માગશર વદ 10, શનિવાર, તારીખ 2 જાન્યુઆરી 2027. ભેળું ભાત પ્રસાદ પ્રાપ્તિ સાંજે 6 કલાકે અને સમાજ કીર્તન સાંજે 7:30 કલાકે. સ્થળ: એ-૭૦૪, બ્લુ બેલ્સ એપાર્ટમેન્ટ, વૈષ્ણોદેવી કેનાલ રોડ, વૈષ્ણોદેવી ટાઉનશીપની સામે, સુરત. નિમંત્રક: છગનભાઈ ઝવેરભાઈ ગુંદરાણીયા, અમીતભાઈ અને ચિરાગ.`;
+    const utter = new SpeechSynthesisUtterance(text);
+    const voices = window.speechSynthesis.getVoices();
+    const match = voices.find(v => v.lang.startsWith('gu')) || voices.find(v => v.lang.startsWith('hi')) || voices.find(v => v.lang.startsWith('en-IN'));
+    if (match) utter.voice = match;
+    utter.lang = match ? match.lang : 'gu-IN';
+    utter.rate = 0.92;
+    utter.onstart = () => {
+      isSpeaking = true;
+      voiceBtn.textContent = "⏹️ વાંચન બંધ કરો";
+      if (bgDhun && !bgDhun.paused) bgDhun.volume = 0.15;
+    };
+    utter.onend = utter.onerror = () => {
+      isSpeaking = false;
+      voiceBtn.textContent = "🔊 કાર્ડ વાંચીને સાંભળો";
+      if (bgDhun && !bgDhun.paused) bgDhun.volume = 0.6;
+    };
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utter);
+  });
+
+  // RSVP Modal
+  const rsvpModal = document.getElementById('rsvpModal');
+  document.getElementById('rsvpOpenBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    rsvpModal.classList.add('open');
+  });
+  document.getElementById('rsvpCloseBtn').addEventListener('click', () => rsvpModal.classList.remove('open'));
+  document.querySelectorAll('.count-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.count-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedCount = btn.dataset.val;
+    });
+  });
+  document.getElementById('rsvpConfirmBtn').addEventListener('click', () => {
+    const msg = encodeURIComponent(`જય ગોપાલ! ${guestName} (${guestType}) - ગુંદરાણીયા પરિવાર કીર્તનમાં અમારી હાજરી રહેશે. (સભ્યો: ${selectedCount})`);
+    window.open(`https://wa.me/919724848700?text=${msg}`, '_blank');
+    rsvpModal.classList.remove('open');
+  });
+
+  // 6D Marigold & Diya Spark Canvas Animation
+  const canvas = document.getElementById('fxCanvas');
+  const ctx = canvas.getContext('2d');
+  let W = canvas.width = window.innerWidth;
+  let H = canvas.height = window.innerHeight;
+  window.addEventListener('resize', () => {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  });
+
+  const particles = [];
+  const colors = ['#ff7a00', '#ffa800', '#ffd466', '#ff5100', '#ffe89c'];
+  for (let i = 0; i < 42; i++) {
+    particles.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 4 + Math.random() * 7,
+      vx: (Math.random() - 0.5) * 0.7,
+      vy: 0.5 + Math.random() * 1.1,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.04,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      type: i % 3 === 0 ? 'spark' : 'petal'
+    });
+  }
+
+  function burstParticles(bx, by, count) {
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 1.5 + Math.random() * 4;
+      particles.push({
+        x: bx, y: by,
+        r: 4 + Math.random() * 6,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.1,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 65,
+        type: i % 2 === 0 ? 'spark' : 'petal'
+      });
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, W, H);
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vrot;
+
+      if (p.life !== undefined) {
+        p.life--;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+      } else {
+        if (p.y > H + 20) { p.y = -20; p.x = Math.random() * W; }
+        if (p.x > W + 20) p.x = -20;
+        if (p.x < -20) p.x = W + 20;
+      }
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = p.life !== undefined ? Math.min(1, p.life / 40) : 0.78;
+      if (p.type === 'spark') {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.r * 0.45, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  // Touch & Mouse 6D Tilt
+  function applyTilt(clientX, clientY) {
+    const cx = window.innerWidth / 2;
+    const cy = window.innerHeight / 2;
+    const dx = (clientX - cx) / cx;
+    const dy = (clientY - cy) / cy;
+    card6d.style.transform = `rotateY(${dx * 6}deg) rotateX(${-dy * 6}deg)`;
+    glare.style.opacity = '1';
+    glare.style.background = `radial-gradient(circle at ${(clientX / window.innerWidth) * 100}% ${(clientY / window.innerHeight) * 100}%, rgba(255,232,160,0.22), transparent 60%)`;
+  }
+  window.addEventListener('mousemove', (e) => applyTilt(e.clientX, e.clientY));
+  window.addEventListener('touchmove', (e) => {
+    if (e.touches[0]) applyTilt(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+  window.addEventListener('touchstart', (e) => {
+    if (e.touches[0]) burstParticles(e.touches[0].clientX, e.touches[0].clientY, 10);
+  }, { passive: true });
+  window.addEventListener('click', (e) => {
+    if (e.target.closest('a, button')) return;
+    burstParticles(e.clientX, e.clientY, 10);
+  });
+</script>
+</body>
+</html>
