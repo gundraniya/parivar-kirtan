@@ -343,17 +343,6 @@
     font-weight: 700;
     color: #fff;
   }
-  .guest-card .g-type {
-    display: inline-block;
-    margin-top: 6px;
-    padding: 3px 14px;
-    border-radius: 999px;
-    background: rgba(255, 136, 0, 0.25);
-    border: 1px solid var(--gold);
-    color: var(--gold-light);
-    font-size: 0.85rem;
-    font-weight: 600;
-  }
 
   .info-section {
     background: rgba(30, 8, 2, 0.55);
@@ -368,6 +357,10 @@
     font-weight: 700;
     color: var(--gold);
     margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
   }
   .tithi-line {
     font-size: 1.15rem;
@@ -403,6 +396,17 @@
     font-weight: 800;
     color: #fff;
     margin-top: 2px;
+  }
+  .sch-item .g-type {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 3px 16px;
+    border-radius: 999px;
+    background: rgba(255, 136, 0, 0.28);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-size: 0.88rem;
+    font-weight: 700;
   }
 
   .address-text {
@@ -714,12 +718,17 @@
       <div class="guest-card">
         <small>સ્નેહભર્યું આમંત્રણ</small>
         <div class="g-name" id="mainGuestName">પ્રિય પરિવારજન</div>
-        <div class="g-type" id="mainGuestType">સર્વો</div>
       </div>
 
       <!-- Date & Schedule -->
       <section class="info-section">
-        <div class="section-heading">📅 શુભ પ્રસંગ</div>
+        <div class="section-heading">
+          <span style="display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;background:#fff;color:#2a0a02;border:1.5px solid #ffd466;line-height:1;">
+            <span style="font-size:6px;font-weight:800;background:#d9381e;color:#fff;width:100%;text-align:center;border-radius:4px 4px 0 0;padding:1px 0;">JAN</span>
+            <span style="font-size:13px;font-weight:900;padding:1px 0;">2</span>
+          </span>
+          <span>શુભ પ્રસંગ</span>
+        </div>
         <div class="tithi-line">માગશર વદ 10 • શનિવાર</div>
         <div class="date-line">તા :- 2/01/2027</div>
 
@@ -731,6 +740,7 @@
           <div class="sch-item">
             <div class="sch-label">🍽️ ભેળુભાત પ્રસાદ પ્રાપ્તિ</div>
             <div class="sch-time">સાંજે 6:00 કલાકે</div>
+            <div class="g-type" id="mainGuestType">સર્વો</div>
           </div>
           <div class="sch-item">
             <div class="sch-label">🪔 સમાજ કિર્તન</div>
